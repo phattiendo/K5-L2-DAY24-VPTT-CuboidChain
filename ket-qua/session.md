@@ -28,7 +28,7 @@ Lệnh tạo: `python scripts/session.py local/frames.txt VTP DTV NKT PDT --out 
 | --- | --- | :---: | :---: | :---: | --- | --- |
 | `L1` | `s03f39 s01f32 s03f28 s01f25 s04f17 s05f05` | `VTP` | `DTV` | `NKT` | `#48` (`D14-DAY24-VPTT-L1-A`, Job `#47`) | 60 cuboid → `snapshots/r0_L1.csv` |
 | `L2` | `s02f53 s01f00 s04f25 s04f30 s02f01 s05f07` | `DTV` | `NKT` | `PDT` | `#27` (`D14-DAY24-VPTT-L2-A`, Job `#27`) | 79 cuboid → `snapshots/r0_L2.csv` |
-| `L3` | `s02f10 s01f18 s01f50 s03f30 s04f34 s02f29` | `NKT` | `PDT` | `VTP` | *(NKT điền Task ID)* | *(chờ `snapshots/r0_L3.csv`)* |
+| `L3` | `s02f10 s01f18 s01f50 s03f30 s04f34 s02f29` | `NKT` | `PDT` | `VTP` | `Local PointPillars + CVAT 3D` *(đã xuất đủ R1/R2)* | 49 cuboid → `snapshots/r0_L3.csv` |
 | `L4` | `s03f52 s02f05 s05f03 s03f54 s04f50 s05f04` | `PDT` | `VTP` | `DTV` | `#34` (`D14-DAY24-VPTT-L4-A`) | 54 cuboid → `snapshots/r0_L4.csv` |
 
 ---
@@ -51,4 +51,6 @@ Giữ nguyên tác giả (`T`) và 6 frame của từng phần việc, đảo ch
 ## 4. Nhật ký thay đổi lịch / yêu cầu vòng 2
 
 - **Đổi lịch vòng 2:** Đã tạo sẵn `ket-qua/schedule_r2.csv` khớp nguyên tắc đổi `K1 ↔ K2`, cùng SHA256 `99ccbeb312fe5ce950bf5e53813958eda4bd617cae8d9b391aee5ff9b88d8b05`.
-- **Đơn đổi yêu cầu từ Coach (phút 145):** *(Cập nhật sau khi Coach công bố đơn A/B và duyệt `cr_form.csv`).*
+- **Cập nhật Guideline & Đề xuất đổi quy tắc (`NKT`):** Đã hoàn tất `guideline_v0.md`, `cr_form.csv` (`DX-01`, `DX-02`, `DX-03` ở trạng thái `da_duyet`; `DX-04` giữ `cho_duyet` không áp dụng ở Vòng 2), `guideline_v1.md`, `member_report_v0.md` và `member_report_v1.md`.
+- **Tiến độ snapshot & audit (`NKT`):** Đã hoàn thành `L2` lượt `K1` vòng 1 (`r1_L2_K1.csv`, `5` dòng trong `audit_log_r1.csv`) và trọn bộ `L3` Vòng 1 (`r0_L3.csv`, `r1_L3_T/K1/K2.csv`, `8` dòng trong `audit_log_r1.csv`) + Vòng 2 (`r2_L3_T/K1/K2.csv`, `2` dòng trong `audit_log_r2.csv`).
+- **Đơn đổi yêu cầu từ Coach (phút 145):** *(Chờ Coach công bố đơn A/B bổ sung nếu có; hiện `guideline_v1.md` áp dụng `DX-01..DX-03` đã duyệt và cổng `checks.py`).*
