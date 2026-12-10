@@ -1,1 +1,9 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L1,s01f25,4079,Car,VTP,DTV,2,E2,chinh,co,PL,Đáy lơ lửng +0.42 m so với mặt đường z=-2.00 m ở view Side; đã hạ chạm đường (z=-1.06 h=1.78)
+1,L1,s01f25,4085,Car,VTP,DTV,2,E2,chinh,co,PL,Đáy lơ lửng +0.60 m so với mặt đường z=-2.25 m ở view Side; đã hạ chạm đường (z=-1.275 h=1.75)
+1,L1,s04f17,4104,Car,VTP,DTV,2,E2,chinh,co,PL,Đáy lơ lửng +0.37 m so với mặt đường z=-2.01 m và cắt cụm điểm thấp; đã hạ chạm đường (z=-1.14 h=1.68)
+1,L1,s05f05,4124,Car,VTP,DTV,2,E2,chinh,co,PL,Đáy lơ lửng +0.50 m so với mặt đường z=-2.02 m ở view Side; đã hạ chạm đường (z=-1.01 h=1.82)
+1,L1,s05f05,4136,Pedestrian,VTP,DTV,2,E2,chinh,co,T,Đáy lơ lửng +0.34 m so với mặt đường z=-2.45 m cắt chân Pedestrian (min z=-2.39 m); đã hạ chạm đường (z=-1.605 h=1.63)
+1,L1,s01f25,4077,Car,VTP,NKT,3,E7,chinh,co,PL,Lệch tâm ngang 0.43 m với 117 điểm (32.8%) tràn ra cạnh +v (v_max=+0.98 m vs w/2=0.86 m); đã dịch +0.16 m theo +v và chỉnh w=1.82 m
+1,L1,s03f28,4132,Bus,VTP,NKT,3,E7,chinh,co,T,Lệch tâm ngang với 275 điểm (20.2%) thành xe Bus tràn ra cạnh +v (v_max=+1.68 m vs w/2=1.38 m); đã dịch +0.24 m theo +v và chỉnh w=2.90 m
+1,L1,s04f17,4098,Car,VTP,NKT,3,E7,chinh,co,PL,Lệch tâm ngang 0.42 m với 200 điểm (16.0%) tràn ra cạnh +v (v_max=+0.99 m vs w/2=0.85 m); đã dịch +0.16 m theo +v và chỉnh w=1.80 m
