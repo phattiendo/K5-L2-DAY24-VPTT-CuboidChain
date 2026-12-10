@@ -20,3 +20,24 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L3,s01f18,5011,Pedestrian,NKT,VTP,3,E2,chinh,co,PL,"[R-VPTT-04] Người đi bộ trên bục cây (z=-1.05 m) còn chìm đáy -0.45 m; K1 bỏ lọt, K2 đã nâng z=-0.21"
 1,L3,s02f10,5024,Car,NKT,VTP,3,E2,chinh,co,K1,[R-VPTT-04] K1 kéo nhầm z làm đáy hộp lơ lửng +0.50 m so với mặt đường z=-1.59 m; đã hạ lại z=-0.605
 1,L3,s04f34,5048,Car,NKT,VTP,3,E2,chinh,co,PL,"[R-VPTT-04][R-VPTT-06] Đáy lơ lửng +0.35 m (z_bot=-1.40 vs -1.75 m) và lệch u=+0.56 m; K1 bỏ lọt, K2 đã hạ z=-1.005 và dịch +0.45 m"
+1,L2,s01f00,3002,Car,DTV,PDT,3,E7,chinh,co,PL,"[R-VPTT-06] Xe xa 41.9 m tâm lệch cụm điểm +0.39 m theo trục u (9.6% điểm tràn); K1 bỏ lọt, K2 đã dịch +0.35 m theo +u"
+1,L2,s02f01,3076,Bus,DTV,PDT,3,E3,chinh,co,T,"[R-VPTT-05] Bus VF đang đặt w=2.60 m hẹp hơn thân xe 2.90 m (14% điểm tràn); K1 bỏ lọt, K2 đã mở rộng w=2.90 m và dịch tâm x=3.90"
+1,L2,s02f53,3078,Car,DTV,PDT,3,E7,chinh,co,T,"[R-VPTT-06] Xe xa 49.6 m lệch tâm +0.69 m theo trục u (16.7% điểm tràn); K1 bỏ lọt, K2 đã dịch +0.55 m theo +u"
+1,L4,s02f05,4824,Car,PDT,VTP,2,E7,chinh,co,PL,"[R-VPTT-06] Tâm hộp lệch +0.64 m theo u (52.6% điểm tràn ngoài); đã dịch +0.60 m theo u, +0.20 m theo v"
+1,L4,s02f05,4869,Bus,PDT,VTP,2,E7,chinh,co,T,"[R-VPTT-06][R-VPTT-05] Bus thiếu đuôi l=9.22 m (10.6% điểm tràn) và w=3.27 m dư; đã chỉnh l=11.0, w=2.90, dịch +0.55 m theo u"
+1,L4,s02f05,4876,Cyclist,PDT,VTP,2,E2,chinh,co,T,[R-VPTT-04] Đáy Cyclist lơ lửng +0.31 m (z_bot=-1.42 vs ground=-1.73 m); đã hạ z=-1.064 và dịch +0.25 m theo u
+1,L4,s03f54,4838,Car,PDT,VTP,2,E6,chinh,co,PL,[R-VPTT-02][R-VPTT-06] Hộp ma 0 điểm trên bụi cây cam05; đã xóa khỏi snapshot
+1,L4,s03f54,4874,Bus,PDT,VTP,2,E3,chinh,co,T,"[R-VPTT-05][R-VPTT-04] Bus kích thước cụt 3.44x1.39x1.41 m, chìm đáy -0.46 m; đã chuẩn hóa l=11.5, w=2.90, h=3.15 tại (3.15,36.8,-0.125)"
+1,L4,s04f50,4840,Car,PDT,VTP,2,E2,chinh,co,PL,[R-VPTT-04] Đáy lơ lửng +0.42 m so với mặt đường z=-1.73 m; đã hạ z=-1.00
+1,L4,s04f50,4872,Cyclist,PDT,VTP,2,E3,chinh,co,T,"[R-VPTT-05][R-VPTT-04] Cyclist dài l=1.00 m ngoài Bảng 4.3, lơ lửng +0.39 m, lệch tâm 64%; đã chỉnh l=1.95, w=0.80, h=1.65, z=-0.925"
+1,L4,s05f03,4851,Car,PDT,VTP,2,E2,chinh,co,PL,[R-VPTT-04] Đáy lơ lửng +0.30 m (z_bot=-1.415 vs ground=-1.715 m); đã hạ z=-0.965
+1,L4,s05f04,4860,Car,PDT,VTP,2,E7,chinh,co,PL,[R-VPTT-06] Tâm lệch -0.64 m theo u (9.1% điểm tràn ngoài); đã dịch -0.55 m theo u
+1,L4,s05f04,4861,Car,PDT,VTP,2,E2,chinh,co,PL,[R-VPTT-04] Đáy lơ lửng +0.35 m so với ground=-1.78 m; đã hạ z=-1.06
+1,L4,s05f04,4863,Car,PDT,VTP,2,E2,chinh,co,PL,[R-VPTT-04] Đáy lơ lửng +0.34 m so với ground=-2.22 m; đã hạ z=-1.39
+1,L4,s05f04,4866,Car,PDT,VTP,2,E7,chinh,co,PL,"[R-VPTT-06] Tâm lệch (+0.46,-0.59) m và ngắn l=3.47 m (27% điểm tràn); đã chỉnh l=4.20 và dịch (+0.40,-0.50)"
+1,L4,s05f04,4871,Truck,PDT,VTP,2,E2,chinh,co,T,"[R-VPTT-04][R-VPTT-05] Truck chỉ bọc cabin (4.67x2.02x1.60 m) và lơ lửng +0.79 m; đã chỉnh l=7.00, w=2.55, h=2.90, z=-0.25"
+1,L4,s02f05,4823,Car,PDT,DTV,3,E7,chinh,co,PL,"[R-VPTT-06] Tâm lệch (+0.31,-0.28) m (17.5% điểm tràn); K1 bỏ lọt, K2 đã dịch (+0.30,-0.25) m"
+1,L4,s04f50,4841,Car,PDT,DTV,3,E7,chinh,co,PL,"[R-VPTT-06] Tâm lệch (+0.46,+0.15) m (14.6% điểm tràn); K1 bỏ lọt, K2 đã dịch (+0.45,+0.15) m"
+1,L4,s05f03,4848,Car,PDT,DTV,3,E7,chinh,co,PL,"[R-VPTT-06] Tâm lệch (+0.42,+0.21) m (9.2% điểm tràn); K1 bỏ lọt, K2 đã dịch (+0.40,+0.20) m"
+1,L4,s05f03,4850,Car,PDT,DTV,3,E2,chinh,co,PL,"[R-VPTT-04] Đáy chìm -0.34 m (z_bot=-1.72 vs ground=-1.38 m); K1 bỏ lọt, K2 đã nâng z=-0.63"
+1,L4,s05f04,4867,Car,PDT,DTV,3,E7,chinh,co,PL,"[R-VPTT-06] Xe xa 34.4 m lệch tâm +0.49 m theo u (28.1% điểm tràn); K1 bỏ lọt, K2 đã chỉnh l=4.20 và dịch (+0.45,+0.10) m"

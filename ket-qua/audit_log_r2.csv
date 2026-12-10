@@ -1,3 +1,9 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L1,s05f05,4128,Car,VTP,NKT,2,E7,chinh,co,PL,"[R-VPTT-06] Xe xa 45.5 m lệch tâm (-0.90,+0.38) m và ngắn l=3.59 m; đã dịch (-0.55,+0.25) m, chỉnh l=4.25 và bật occluded=1",co
+2,L1,s04f17,4115,Car,VTP,DTV,3,E8,nhe,co,PL,"[R-VPTT-01] Xe đen sau bụi cây bị che >20% trên cam01 nhưng occluded=0 (giữ z=-1.042 vì nền bị bụi cây kéo cao); K1 bỏ lọt, K2 đã bật occluded=1",khong
+2,L2,s04f30,3081,Bus,DTV,PDT,2,E7,chinh,co,T,[R-VPTT-06][R-VPTT-05] Bus #3081 còn thiếu nhẹ phần đuôi phía sau cột lan can cam05; đã nới l=11.5 m và dịch -0.25 m theo u,khong
+2,L2,s05f07,3062,Car,DTV,NKT,3,E8,nhe,co,PL,"[R-VPTT-01] Xe đỗ sau rặng cây đỏ bị che >50% nửa dưới thân trên cam05 nhưng occluded=0; K1 bỏ lọt, K2 đã bật occluded=1",khong
 2,L3,s01f18,5009,Car,NKT,VTP,2,E8,nhe,co,PL,[R-VPTT-01] Xe trắng ở 46.6 m bị rặng cây che >50% thân trên cam06 (chỉ còn 5 điểm LiDAR) nhưng occluded=0; đã bật occluded=1,khong
 2,L3,s02f10,5051,Bus,NKT,PDT,3,E7,chinh,co,T,"[R-VPTT-06] Bus xa 38.9 m tâm lệch nhẹ cụm điểm (u_mid=-0.48 m, v_mid=-0.31 m); K1 bỏ lọt, K2 đã dịch (-0.45 m theo u, -0.30 m theo v) khớp cụm điểm",khong
+2,L4,s03f54,4835,Car,PDT,DTV,2,E8,nhe,co,PL,[R-VPTT-01][R-VPTT-05] Xe sau bụi cây cam05 bị che >40% và hơi ngắn l=3.68 m; đã mở l=4.05 m và bật occluded=1 (giữ z mặt đường),khong
+2,L4,s03f52,4829,Car,PDT,VTP,3,E8,nhe,co,PL,"[R-VPTT-01] Xe sau rặng cây giải phân cách bị che >40% trên cam06 nhưng occluded=0; K1 bỏ lọt, K2 đã bật occluded=1",khong

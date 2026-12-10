@@ -2,7 +2,7 @@
 
 - **Script Lead:** `DTV` (Đinh Thành Vinh · `2A202603044`)
 - **Tệp script:** `ket-qua/checks.py` (7 hàm `rule_*`, vượt yêu cầu tối thiểu 6 luật)
-- **Trạng thái hiện tại:** Đã hoàn tất 7 luật, kiểm thử tổng hợp (`9/9` ca đạt) và chạy thử (dry-run) trên pre-label `r0_L1.csv` (60 cuboid) và `r0_L2.csv` (79 cuboid). Phần đánh giá `script_eval.py` cho Vòng 1 và Vòng 2 sẽ cập nhật ngay khi đủ các snapshot `_T`, `_K1`, `_K2` và `audit_log_r1.csv` / `audit_log_r2.csv` của cả 4 phần việc `L1`–`L4`.
+- **Trạng thái hiện tại:** Đã hoàn tất 7 luật, kiểm thử tổng hợp (`9/9` ca đạt), chạy thử trên `r0_L1.csv` / `r0_L2.csv`, và **hoàn thành đánh giá đầy đủ `script_eval.py` trên cả 2 vòng (`L1`–`L4`: 8 snapshot `_T`/`_K1` mỗi vòng)** kèm cổng QC Vòng 2.
 - **Tuân thủ `RULES.md`:** Tài liệu này chỉ chứa số liệu, bảng và mô tả kỹ thuật; không chèn ảnh camera, ảnh chụp CVAT hay ảnh BEV.
 
 ---
@@ -57,40 +57,58 @@ Dữ liệu chạy trên LiDAR `Data-VF` trong phạm vi `<= 50 m` (tổng hợp
 
 ---
 
-## 4. Số liệu đánh giá Vòng 1 & Vòng 2 (`script_eval.py`) — Chờ dữ liệu nhóm
+## 4. Số liệu đánh giá Vòng 1 & Vòng 2 (`script_eval.py` · đủ 4 phần việc `L1`–`L4`)
 
-Sau khi đủ snapshot `_T`, `_K1`, `_K2` và nhật ký kiểm của cả 4 phần việc (`L1`–`L4`), chạy các lệnh sau ở thư mục gốc repo:
+Chạy trên đủ `8` snapshot trước sửa (`r<round>_L1..L4_T.csv` cho lượt 2 và `r<round>_L1..L4_K1.csv` cho lượt 3):
 
 ```powershell
 # Đánh giá Vòng 1 (chạy trên r1_*_T.csv và r1_*_K1.csv)
-python scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r1.csv --snapshots ket-qua/snapshots --schedule ket-qua/schedule.csv --data-vf "D:\Data-VF\Data-VF" --round 1 --flags-out ket-qua/flags_eval_r1.csv --out ket-qua/script_eval_r1.json
-
-# Kiểm tra các cờ khop_audit=0 bằng BEV trước khi kết luận cờ nhầm
-python scripts/bev_viz.py ket-qua/flags_eval_r1.csv --snapshot ket-qua/snapshots/r1_L2_T.csv --data-vf "D:\Data-VF\Data-VF" --checks ket-qua/checks.py --out ket-qua/bev/r1_L2_T
+python scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r1.csv --snapshots ket-qua/snapshots --schedule ket-qua/schedule.csv --data-vf "D:\Data-VF\Data-VF" --round 1 --flags-out local/flags_eval_r1.csv --out local/script_eval_r1.json
 
 # Đánh giá Vòng 2 (cổng QC, chạy trên r2_*_T.csv và r2_*_K1.csv)
-python scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r2.csv --snapshots ket-qua/snapshots --schedule ket-qua/schedule_r2.csv --data-vf "D:\Data-VF\Data-VF" --round 2 --flags-out ket-qua/flags_eval_r2.csv --out ket-qua/script_eval_r2.json
+python scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r2.csv --snapshots ket-qua/snapshots --schedule ket-qua/schedule_r2.csv --data-vf "D:\Data-VF\Data-VF" --round 2 --flags-out local/flags_eval_r2.csv --out local/script_eval_r2.json
 ```
 
-### 4.1 Bảng tổng hợp Vòng 1 (`script_eval_r1.json` — chờ chạy)
+### 4.1 Bảng tổng hợp Vòng 1 (`script_eval_r1.json`)
 
 | Chỉ số | Tử số / Mẫu số | Giá trị | Ghi chú (`null` nếu mẫu số = 0) |
-| --- | --- | --- | --- |
-| `audit_so_duoc` | — | *(chờ vòng 1)* | Số lỗi trong `audit_log_r1.csv` đối chiếu được ID trên `_T` / `_K1` |
-| `audit_ngoai_mau` | — | *(chờ vòng 1)* | Ví dụ `E5` (không có `box_id`) hoặc hộp ngoài phạm vi `50 m` |
-| `recall` | `khop / audit_so_duoc` | *(chờ vòng 1)* | `null` nếu `audit_so_duoc = 0` |
-| `precision_toi_thieu` | `khop / co` | *(chờ vòng 1)* | Cận dưới; cần mở `bev_viz.py` cho cờ `khop_audit=0` |
+| --- | :---: | :---: | --- |
+| `audit_so_duoc` | — | **`41`** | `41/42` dòng trong `audit_log_r1.csv` đối chiếu được `(frame, box_id)` trên `_T` / `_K1` |
+| `audit_ngoai_mau` | — | **`{"E5": 1}`** | `1` ca `E5` (`s04f34 #5053`) không có `box_id` trước khi thêm |
+| `co` (tổng cờ duy nhất) | — | **`89`** | Tổng số `(snapshot, frame, id, ma_loi)` trên `8` snapshot Vòng 1 |
+| `khop` (cờ trùng audit) | — | **`37`** | Số cờ khớp trực tiếp với lỗi người kiểm ghi |
+| `recall` | `37 / 41` | **`0.902` (`90.2%`)** | Bắt được `100%` `E2` và `94.4%` `E7` |
+| `precision_toi_thieu` | `37 / 89` | **`0.416` (`41.6%`)** | Cận dưới: nhiều cờ `khop_audit=0` là lỗi nhẹ còn tồn sang `K2`/V2 hoặc cờ nhầm rặng cây/hộ lan |
 
-### 4.2 Bảng theo mã lỗi và theo luật (`script_eval_r1.json` — chờ chạy)
+### 4.2 Bảng theo mã lỗi và theo luật · Vòng 1 (`script_eval_r1.json`)
 
 | Mã lỗi / Luật | Audit (`n`) | Số cờ (`co`) | Khớp (`khop`) | Recall (`khop/audit`) | Precision tối thiểu (`khop/co`) | Giải thích khi `null` hoặc cờ nhầm |
 | --- | :---: | :---: | :---: | :---: | :---: | --- |
-| `E1` / `R_YAW_PCA` | *(chờ)* | *(chờ)* | *(chờ)* | *(chờ)* | *(chờ)* | |
-| `E2` / `R_DAY` | *(chờ)* | *(chờ)* | *(chờ)* | *(chờ)* | *(chờ)* | |
-| `E3` / `R_SIZE` | *(chờ)* | *(chờ)* | *(chờ)* | *(chờ)* | *(chờ)* | |
-| `E6` / `R_PTS`, `R_OVERLAP`, `R_GROUND_ONLY` | *(chờ)* | *(chờ)* | *(chờ)* | *(chờ)* | *(chờ)* | |
-| `E7` / `R_CENTER_OFFSET` | *(chờ)* | *(chờ)* | *(chờ)* | *(chờ)* | *(chờ)* | |
+| `E1` / `R_YAW_PCA` | `1` | `5` | `0` | **`0.000`** (`0/1`) | **`0.000`** (`0/5`) | `R_YAW_PCA` đo theo trục `mod 180°` nên không bắt được `E1` ngược `180°` (`#3081`), và báo nhầm khi xe đỗ sát hộ lan (`#4104`) hoặc xe máy ngồi thẳng (`#3072`) |
+| `E2` / `R_DAY` | `17` | `32` | `17` | **`1.000`** (`17/17`) | **`0.531`** (`17/32`) | Cờ còn lại chủ yếu là xe sau dải cây cảnh (`#3062`, `#4115`, `#4126`, `#4829`, `#4835`) làm `ground_z` bắt nhầm ngọn cây |
+| `E3` / `R_SIZE` | `3` | `2` | `2` | **`0.667`** (`2/3`) | **`1.000`** (`2/2`) | Bắt `100%` ca sai kích thước Bảng 4.3 (`#4872`, `#4874`); ca `#3076` (`Bus w=2.60 m`) nằm trong dải `2.5–3.1` nhưng hẹp hơn thân Bus VF `2.90 m` |
+| `E6` / `R_PTS`, `R_GROUND_ONLY`, `R_OVERLAP` | `2` | `2` | `1` | **`0.500`** (`1/2`) | **`0.500`** (`1/2`) | `R_PTS` bắt chuẩn hộp ma `0` điểm `#4838` (`1/1`); `R_GROUND_ONLY` báo `1` ca trên `#3070` (`E7` lệch sang hàng rào), còn hộp ma `#3071` có `53` điểm bụi cây |
+| `E7` / `R_CENTER_OFFSET` | `18` | `48` | `17` | **`0.944`** (`17/18`) | **`0.354`** (`17/48`) | Bắt `17/18` ca lệch tâm (`#3081` chỉ ghi mã chính `E1`); cờ `khop_audit=0` gồm ca chưa sửa ở V1 (`L1 #4097/#4099`) và `Truck` chỉ quét mặt ca-bin (`#3083`, `#4870`) |
 
-### 4.3 Tổng hợp Vòng 2 sau cổng QC (`script_eval_r2.json` — chờ chạy)
+### 4.3 Tổng hợp Vòng 2 sau cổng QC (`script_eval_r2.json`)
 
-- Sẽ cập nhật bảng so sánh Vòng 1 vs Vòng 2, danh sách thay đổi luật theo `cr_form.csv` đã duyệt (nếu có Đơn A hoặc Đơn B ở phút 145), số cờ còn lại trước khi chuyền ở mỗi phần việc và lý do giữ lại.
+- **Áp dụng CR (`cr_form.csv`) & Cổng QC:** Vòng 2 áp dụng `DX-01`, `DX-02`, `DX-03` (`da_duyet`), giữ nguyên `R_YAW_PCA` do `DX-04` vẫn `cho_duyet`. Mọi phần việc đều chạy `checks.py` trước khi chuyền.
+- **So sánh Vòng 1 → Vòng 2 (`script_eval_r1.json` vs `script_eval_r2.json`):**
+
+| Chỉ số | Vòng 1 (`R1`) | Vòng 2 (`R2`) | Biến động & lý do |
+| --- | :---: | :---: | --- |
+| Tổng cờ trên `8` snapshot `_T`/`_K1` | `89` | **`17`** | **Giảm `80.9%`** nhờ tác giả sửa dứt điểm `E2`/`E3`/`E7` qua cổng QC trước khi chuyền |
+| Lỗi audit đối chiếu được (`audit_so_duoc`) | `41` | **`8`** | **Giảm `80.5%`** (Vòng 2 chỉ còn `3 E7` nhẹ và `5 E8` thuộc tính `occluded`) |
+| `recall` chung | `0.902` (`37/41`) | **`0.125`** (`1/8`) | `5/8` lỗi Vòng 2 là `E8` (`occluded`) không thuộc phạm vi LiDAR script; `2/3 E7` là tinh chỉnh nhẹ (`#3081`, `#5051`) |
+| `precision_toi_thieu` chung | `0.416` (`37/89`) | **`0.059`** (`1/17`) | `16/17` cờ Vòng 2 là ngoại lệ hợp lệ đã xác minh qua BEV + camera |
+
+- **Bảng chi tiết Vòng 2 theo mã lỗi (`script_eval_r2.json`):**
+
+| Mã lỗi / Luật | Audit (`n`) | Số cờ (`co`) | Khớp (`khop`) | Recall | Precision tối thiểu | Giải thích `null` & lý do giữ cờ ngoại lệ |
+| --- | :---: | :---: | :---: | :---: | :---: | --- |
+| `E1` / `R_YAW_PCA` | `0` | `2` | `0` | **`null`** (`0/0`) | **`0.000`** (`0/2`) | `recall=null` vì Vòng 2 không có lỗi `E1` trong `audit_log_r2.csv`; `2` cờ đều là `#3072` (`Cyclist` ngồi thẳng trên `r2_L2_T` & `r2_L2_K1`, đã xác minh `cam08` đúng hướng) |
+| `E2` / `R_DAY` | `0` | `10` | `0` | **`null`** (`0/0`) | **`0.000`** (`0/10`) | `recall=null` vì Vòng 2 đạt `0` lỗi `E2`; `10` cờ là `5` xe sau dải cây phân cách trên `_T` & `_K1` (`#4115`, `#4126`, `#3062`, `#4829`, `#4835`) làm `ground_z` bắt nhầm ngọn cây |
+| `E7` / `R_CENTER_OFFSET` | `3` | `5` | `1` | **`0.333`** (`1/3`) | **`0.200`** (`1/5`) | Bắt chuẩn `#4128` (`s05f05` trên `r2_L1_T`); `4` cờ còn lại là mặt hông Bus sát cảm biến (`#3076`, 12.5k điểm) và mặt ca-bin Truck (`#4870`) trên `_T`/`_K1` |
+| `E8` *(ngoài phạm vi LiDAR)* | `5` | `0` | `0` | **`0.000`** (`0/5`) | **`null`** (`0/0`) | `precision_toi_thieu=null` vì `checks.py` không có luật kiểm tra che khuất theo ảnh camera (`co=0`) |
+
+- **Cờ tồn dư trên bản khóa `v1` (`r2_L1..L4_K2.csv`):** `r2_L3_K2.csv` đạt **`0` cờ**; `r2_L1_K2.csv` còn `2` cờ ngoại lệ rặng cây (`#4115`, `#4126`); `r2_L2_K2.csv` còn `3` cờ ngoại lệ đã kiểm chứng (`#3072`, `#3076`, `#3062`); `r2_L4_K2.csv` còn `3` cờ ngoại lệ đã kiểm chứng (`#4829`, `#4835`, `#4870`). Tất cả đều có lý do kỹ thuật và xác nhận hình ảnh camera hợp lệ.

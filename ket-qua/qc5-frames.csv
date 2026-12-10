@@ -1,0 +1,9 @@
+lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
+L1,s03f39,F-01,da_quet,,,,,R-VPTT-02,"Frame thưa 4 hộp <=50m; soi đủ 6 camera + BEV khớp 4/4 hộp v1, 0 vật sót E5",PDT,PDT,Quét đủ lượt T7
+L1,s04f17,F-02,da_quet,,,,,R-VPTT-02,"Frame bẫy dày 14 hộp <=50m; kiểm đủ giải phân cách và làn đối diện, 0 E5 mới",PDT,PDT,Khớp r2_L1_K2
+L2,s01f00,F-03,da_quet,,,,,R-VPTT-02,"Ngã tư đông 22 hộp (Bus/Cyclist/Car); đối chiếu cam01-cam09 đủ 22 vật, 0 E5",PDT,PDT,Đã xóa hộp ma #3071 ở R1
+L2,s04f30,F-04,da_quet,,,,,R-VPTT-02,14 hộp gồm Bus #3081 sau lan can cam05; không phát hiện vật mới <=50m,PDT,PDT,Khớp r2_L2_K2
+L3,s03f30,F-05,da_quet,,,,,R-VPTT-02,Frame thưa 3 hộp gồm Bus đỏ #5052 (cam08) đã bổ sung ở R1; 0 vật sót E5,PDT,PDT,Khớp r2_L3_K2
+L3,s02f10,F-06,da_quet,,,,,R-VPTT-02,14 hộp gồm 2 Bus #5050/#5051 đã thêm ở R1 và Pedestrian #5032; 0 E5 mới,PDT,PDT,Khớp r2_L3_K2
+L4,s03f52,F-07,da_quet,,,,,R-VPTT-02,Frame thưa 3 hộp <=50m (làn bên kia bụi cây #4829 đã bật occluded=1); 0 E5,PDT,PDT,Khớp r2_L4_K2
+L4,s05f04,F-08,da_quet,,,,,R-VPTT-02,11 hộp gồm Truck #4871 (cam09); rà đủ 50 m không sót phương tiện,PDT,PDT,Khớp r2_L4_K2

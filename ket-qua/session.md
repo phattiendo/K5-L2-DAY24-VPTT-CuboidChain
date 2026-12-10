@@ -52,5 +52,6 @@ Giữ nguyên tác giả (`T`) và 6 frame của từng phần việc, đảo ch
 
 - **Đổi lịch vòng 2:** Đã tạo sẵn `ket-qua/schedule_r2.csv` khớp nguyên tắc đổi `K1 ↔ K2`, cùng SHA256 `99ccbeb312fe5ce950bf5e53813958eda4bd617cae8d9b391aee5ff9b88d8b05`.
 - **Cập nhật Guideline & Đề xuất đổi quy tắc (`NKT`):** Đã hoàn tất `guideline_v0.md`, `cr_form.csv` (`DX-01`, `DX-02`, `DX-03` ở trạng thái `da_duyet`; `DX-04` giữ `cho_duyet` không áp dụng ở Vòng 2), `guideline_v1.md`, `member_report_v0.md` và `member_report_v1.md`.
-- **Tiến độ snapshot & audit (`NKT`):** Đã hoàn thành `L2` lượt `K1` vòng 1 (`r1_L2_K1.csv`, `5` dòng trong `audit_log_r1.csv`) và trọn bộ `L3` Vòng 1 (`r0_L3.csv`, `r1_L3_T/K1/K2.csv`, `8` dòng trong `audit_log_r1.csv`) + Vòng 2 (`r2_L3_T/K1/K2.csv`, `2` dòng trong `audit_log_r2.csv`).
-- **Đơn đổi yêu cầu từ Coach (phút 145):** *(Chờ Coach công bố đơn A/B bổ sung nếu có; hiện `guideline_v1.md` áp dụng `DX-01..DX-03` đã duyệt và cổng `checks.py`).*
+- **Tiến độ snapshot & audit (`VPTT`):** Đã hoàn tất trọn bộ `28` snapshot (`r0_L1..L4`, `R1` `T/K1/K2`, `R2` `T/K1/K2`) và hai vòng nhật ký kiểm (`audit_log_r1.csv`: `42` dòng; `audit_log_r2.csv`: `8` dòng).
+- **Đánh giá Script & Nghiệm thu (`VPTT`):** Đã hoàn thiện `script_report.md` (Vòng 1 `recall=90.2%`, Vòng 2 giảm `80.9%` cờ), `member_report_v0.md` & `member_report_v1.md` (`4/4` thành viên đạt `100%` mục tiêu, `7.00/7.00` điểm), Phiếu **QC 5 (`Release`, `0/64` lỗi chính, `8/8` frame quét)** trong `qc5.csv`, `qc5-frames.csv`, `decision.md`, `gold_report.md` (khóa manifest v1 SHA256 `6907433b...`), và `present.pdf` đủ 5 slide.
+- **Đơn đổi yêu cầu từ Coach (phút 145):** *(Hiện `guideline_v1.md` áp dụng `DX-01..DX-03` đã duyệt và cổng `checks.py`; `DX-04` giữ trạng thái `cho_duyet`).*
