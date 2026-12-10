@@ -1,1 +1,3 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L3,s01f18,5009,Car,NKT,VTP,2,E8,nhe,co,PL,[R-VPTT-01] Xe trắng ở 46.6 m bị rặng cây che >50% thân trên cam06 (chỉ còn 5 điểm LiDAR) nhưng occluded=0; đã bật occluded=1,khong
+2,L3,s02f10,5051,Bus,NKT,PDT,3,E7,chinh,co,T,"[R-VPTT-06] Bus xa 38.9 m tâm lệch nhẹ cụm điểm (u_mid=-0.48 m, v_mid=-0.31 m); K1 bỏ lọt, K2 đã dịch (-0.45 m theo u, -0.30 m theo v) khớp cụm điểm",khong

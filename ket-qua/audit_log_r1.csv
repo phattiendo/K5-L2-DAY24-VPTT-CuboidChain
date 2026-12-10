@@ -7,3 +7,16 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L1,s01f25,4077,Car,VTP,NKT,3,E7,chinh,co,PL,Lệch tâm ngang 0.43 m với 117 điểm (32.8%) tràn ra cạnh +v (v_max=+0.98 m vs w/2=0.86 m); đã dịch +0.16 m theo +v và chỉnh w=1.82 m
 1,L1,s03f28,4132,Bus,VTP,NKT,3,E7,chinh,co,T,Lệch tâm ngang với 275 điểm (20.2%) thành xe Bus tràn ra cạnh +v (v_max=+1.68 m vs w/2=1.38 m); đã dịch +0.24 m theo +v và chỉnh w=2.90 m
 1,L1,s04f17,4098,Car,VTP,NKT,3,E7,chinh,co,PL,Lệch tâm ngang 0.42 m với 200 điểm (16.0%) tràn ra cạnh +v (v_max=+0.99 m vs w/2=0.85 m); đã dịch +0.16 m theo +v và chỉnh w=1.80 m
+1,L2,s01f00,3070,Cyclist,DTV,NKT,2,E7,chinh,co,T,"[R-VPTT-06] Hộp đặt tại (-20.95,-13.10) lệch hẳn khỏi cụm điểm xe máy áo vàng (-18.99,-15.14) với 100% điểm ngoài hộp; đã dịch về (-18.99,-15.14,z=-1.05,yaw=0)"
+1,L2,s01f00,3071,Cyclist,DTV,NKT,2,E6,chinh,co,T,"[R-VPTT-02][R-VPTT-06] Hộp ma vẽ nhầm trên bụi cây giải phân cách (cam08 không có xe/người tại -22.50,15.20); đã xóa khỏi snapshot"
+1,L2,s01f00,3073,Car,DTV,NKT,2,E7,chinh,co,T,"[R-VPTT-06] Tâm hộp (4.36,44.77) lệch cụm điểm xe về phía trước 0.54 m (8.8% điểm tràn); đã chỉnh tâm về (4.28,44.30)"
+1,L2,s01f00,3074,Bus,DTV,NKT,2,E7,chinh,co,T,[R-VPTT-06][R-VPTT-05] Thành hông Bus tràn +0.37 m ra ngoài cạnh +v (v_max=+1.67 m vs w/2=1.30 m); đã dịch y=-6.96 và chỉnh w=2.90 m
+1,L2,s04f30,3081,Bus,DTV,NKT,2,E1,nang,co,T,"[R-VPTT-03][R-VPTT-06] Hộp Bus quay ngược 180 độ (yaw=4.7124 vs đầu xe hướng +y trên cam05) và lệch trước cụm điểm; đã xoay yaw=1.5708 về (16.35,19.50,l=11.2,w=2.9)"
+1,L3,s01f18,5008,Car,NKT,PDT,2,E7,chinh,co,PL,"[R-VPTT-06] Tâm hộp lệch +0.93 m (29.3% điểm tràn cụm đầu xe) và l=3.85 m ngắn; đã dịch +0.65 m theo +u, l=4.25 m, z=-0.93"
+1,L3,s01f18,5009,Car,NKT,PDT,2,E2,chinh,co,PL,[R-VPTT-04] Đáy chìm -0.64 m so với mặt đường bên kia z=-1.06 m (46.6 m); đã nâng lên z=-0.30 (l=4.10 m)
+1,L3,s02f10,5032,Pedestrian,NKT,PDT,2,E2,chinh,co,PL,[R-VPTT-04][R-VPTT-06] Đáy chìm -0.62 m dưới vỉa hè z=-1.46 m và lệch +0.31 m theo +v; đã nâng z=-0.595 và dịch +0.28 m theo +v
+1,L3,s04f34,5046,Car,NKT,PDT,2,E7,chinh,co,PL,[R-VPTT-06] Xe xa 48.6 m lệch tâm +0.72 m dọc trục u (8.0% điểm tràn ngoài); đã dịch +0.60 m theo +u
+1,L3,s04f34,,Car,NKT,PDT,2,E5,chinh,co,T,"[R-VPTT-02] Bỏ sót xe trắng ở 45.6 m (59 điểm LiDAR, thấy rõ trên cam01); đã thêm hộp Car #5053 tại (-0.40,-46.00)"
+1,L3,s01f18,5011,Pedestrian,NKT,VTP,3,E2,chinh,co,PL,"[R-VPTT-04] Người đi bộ trên bục cây (z=-1.05 m) còn chìm đáy -0.45 m; K1 bỏ lọt, K2 đã nâng z=-0.21"
+1,L3,s02f10,5024,Car,NKT,VTP,3,E2,chinh,co,K1,[R-VPTT-04] K1 kéo nhầm z làm đáy hộp lơ lửng +0.50 m so với mặt đường z=-1.59 m; đã hạ lại z=-0.605
+1,L3,s04f34,5048,Car,NKT,VTP,3,E2,chinh,co,PL,"[R-VPTT-04][R-VPTT-06] Đáy lơ lửng +0.35 m (z_bot=-1.40 vs -1.75 m) và lệch u=+0.56 m; K1 bỏ lọt, K2 đã hạ z=-1.005 và dịch +0.45 m"
