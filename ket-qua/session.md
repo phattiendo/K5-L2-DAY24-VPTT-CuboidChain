@@ -27,7 +27,7 @@ Lệnh tạo: `python scripts/session.py local/frames.txt VTP DTV NKT PDT --out 
 | Phần việc | 6 Frame được giao | T (Tác giả) | K1 (Lượt 2) | K2 (Lượt 3) | Task CVAT (máy tác giả) | Pre-label (`r0`) |
 | --- | --- | :---: | :---: | :---: | --- | --- |
 | `L1` | `s03f39 s01f32 s03f28 s01f25 s04f17 s05f05` | `VTP` | `DTV` | `NKT` | `#48` (`D14-DAY24-VPTT-L1-A`, Job `#47`) | 60 cuboid → `snapshots/r0_L1.csv` |
-| `L2` | `s02f53 s01f00 s04f25 s04f30 s02f01 s05f07` | `DTV` | `NKT` | `PDT` | *(DTV điền Task ID)* | *(chờ `snapshots/r0_L2.csv`)* |
+| `L2` | `s02f53 s01f00 s04f25 s04f30 s02f01 s05f07` | `DTV` | `NKT` | `PDT` | `#27` (`D14-DAY24-VPTT-L2-A`, Job `#27`) | 79 cuboid → `snapshots/r0_L2.csv` |
 | `L3` | `s02f10 s01f18 s01f50 s03f30 s04f34 s02f29` | `NKT` | `PDT` | `VTP` | *(NKT điền Task ID)* | *(chờ `snapshots/r0_L3.csv`)* |
 | `L4` | `s03f52 s02f05 s05f03 s03f54 s04f50 s05f04` | `PDT` | `VTP` | `DTV` | *(PDT điền Task ID)* | *(chờ `snapshots/r0_L4.csv`)* |
 
